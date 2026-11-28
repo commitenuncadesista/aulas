@@ -44,13 +44,8 @@ CREATE TABLE regions
     , region_name    VARCHAR2(25) 
     );
 
-CREATE UNIQUE INDEX reg_id_pk
-ON regions (region_id);
-
 ALTER TABLE regions
-ADD ( CONSTRAINT reg_id_pk
-       		 PRIMARY KEY (region_id)
-    ) ;
+ADD CONSTRAINT reg_id_pk PRIMARY KEY (region_id);
 
 REM ********************************************************************
 REM Create the COUNTRIES table to hold country information for customers
@@ -70,10 +65,8 @@ CREATE TABLE countries
     ORGANIZATION INDEX; 
 
 ALTER TABLE countries
-ADD ( CONSTRAINT countr_reg_fk
-        	 FOREIGN KEY (region_id)
-          	  REFERENCES regions(region_id) 
-    ) ;
+ADD CONSTRAINT countr_reg_fk FOREIGN KEY (region_id)
+    REFERENCES regions (region_id);
 
 REM ********************************************************************
 REM Create the LOCATIONS table to hold address information for company departments.
@@ -91,16 +84,12 @@ CREATE TABLE locations
     , country_id     CHAR(2)
     ) ;
 
-CREATE UNIQUE INDEX loc_id_pk
-ON locations (location_id) ;
+ALTER TABLE locations
+ADD CONSTRAINT loc_id_pk PRIMARY KEY (location_id);
 
 ALTER TABLE locations
-ADD ( CONSTRAINT loc_id_pk
-       		 PRIMARY KEY (location_id)
-    , CONSTRAINT loc_c_id_fk
-       		 FOREIGN KEY (country_id)
-        	  REFERENCES countries(country_id) 
-    ) ;
+ADD CONSTRAINT loc_c_id_fk FOREIGN KEY (country_id)
+    REFERENCES countries (country_id);
 
 Rem 	Useful for any subsequent addition of rows to locations table
 Rem 	Starts with 3300
@@ -126,16 +115,12 @@ CREATE TABLE departments
     , location_id      NUMBER(4)
     ) ;
 
-CREATE UNIQUE INDEX dept_id_pk
-ON departments (department_id) ;
+ALTER TABLE departments
+ADD CONSTRAINT dept_id_pk PRIMARY KEY (department_id);
 
 ALTER TABLE departments
-ADD ( CONSTRAINT dept_id_pk
-       		 PRIMARY KEY (department_id)
-    , CONSTRAINT dept_loc_fk
-       		 FOREIGN KEY (location_id)
-        	  REFERENCES locations (location_id)
-     ) ;
+ADD CONSTRAINT dept_loc_fk FOREIGN KEY (location_id)
+    REFERENCES locations (location_id);
 
 Rem 	Useful for any subsequent addition of rows to departments table
 Rem 	Starts with 280 
@@ -161,13 +146,8 @@ CREATE TABLE jobs
     , max_salary     NUMBER(6)
     ) ;
 
-CREATE UNIQUE INDEX job_id_pk 
-ON jobs (job_id) ;
-
 ALTER TABLE jobs
-ADD ( CONSTRAINT job_id_pk
-      		 PRIMARY KEY(job_id)
-    ) ;
+ADD CONSTRAINT job_id_pk PRIMARY KEY (job_id);
 
 REM ********************************************************************
 REM Create the EMPLOYEES table to hold the employee personnel 
@@ -198,29 +178,24 @@ CREATE TABLE employees
                      UNIQUE (email)
     ) ;
 
-CREATE UNIQUE INDEX emp_emp_id_pk
-ON employees (employee_id) ;
-
+ALTER TABLE employees
+ADD CONSTRAINT emp_emp_id_pk PRIMARY KEY (employee_id);
 
 ALTER TABLE employees
-ADD ( CONSTRAINT     emp_emp_id_pk
-                     PRIMARY KEY (employee_id)
-    , CONSTRAINT     emp_dept_fk
-                     FOREIGN KEY (department_id)
-                      REFERENCES departments
-    , CONSTRAINT     emp_job_fk
-                     FOREIGN KEY (job_id)
-                      REFERENCES jobs (job_id)
-    , CONSTRAINT     emp_manager_fk
-                     FOREIGN KEY (manager_id)
-                      REFERENCES employees
-    ) ;
+ADD CONSTRAINT emp_dept_fk FOREIGN KEY (department_id)
+    REFERENCES departments (department_id);
+
+ALTER TABLE employees
+ADD CONSTRAINT emp_job_fk FOREIGN KEY (job_id)
+    REFERENCES jobs (job_id);
+
+ALTER TABLE employees
+ADD CONSTRAINT emp_manager_fk FOREIGN KEY (manager_id)
+    REFERENCES employees (employee_id);
 
 ALTER TABLE departments
-ADD ( CONSTRAINT dept_mgr_fk
-      		 FOREIGN KEY (manager_id)
-      		  REFERENCES employees (employee_id)
-    ) ;
+ADD CONSTRAINT dept_mgr_fk FOREIGN KEY (manager_id)
+    REFERENCES employees (employee_id);
 
 
 Rem 	Useful for any subsequent addition of rows to employees table
@@ -254,22 +229,20 @@ CREATE TABLE job_history
                     CHECK (end_date > start_date)
     ) ;
 
-CREATE UNIQUE INDEX jhist_emp_id_st_date_pk 
-ON job_history (employee_id, start_date) ;
+ALTER TABLE job_history
+ADD CONSTRAINT jhist_emp_id_st_date_pk PRIMARY KEY (employee_id, start_date);
 
 ALTER TABLE job_history
-ADD ( CONSTRAINT jhist_emp_id_st_date_pk
-      PRIMARY KEY (employee_id, start_date)
-    , CONSTRAINT     jhist_job_fk
-                     FOREIGN KEY (job_id)
-                     REFERENCES jobs
-    , CONSTRAINT     jhist_emp_fk
-                     FOREIGN KEY (employee_id)
-                     REFERENCES employees
-    , CONSTRAINT     jhist_dept_fk
-                     FOREIGN KEY (department_id)
-                     REFERENCES departments
-    ) ;
+ADD CONSTRAINT jhist_job_fk FOREIGN KEY (job_id)
+    REFERENCES jobs (job_id);
+
+ALTER TABLE job_history
+ADD CONSTRAINT jhist_emp_fk FOREIGN KEY (employee_id)
+    REFERENCES employees (employee_id);
+
+ALTER TABLE job_history
+ADD CONSTRAINT jhist_dept_fk FOREIGN KEY (department_id)
+    REFERENCES departments (department_id);
 
 REM ********************************************************************
 REM Create the EMP_DETAILS_VIEW that joins the employees, jobs, 

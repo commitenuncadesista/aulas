@@ -6,7 +6,7 @@ Estes scripts criam e carregam as tabelas que usamos em TODAS as aulas.
 Os dados são exatamente os mesmos nas duas bases de dados:
 
   REGIONS (4) · COUNTRIES (25) · LOCATIONS (23) · DEPARTMENTS (27)
-  JOBS (19) · EMPLOYEES (107) · JOB_HISTORY (10) · vista EMP_DETAILS_VIEW
+  JOBS (19) · EMPLOYEES (107) · JOB_HISTORY (10) · visão EMP_DETAILS_VIEW
 
 Todos podem ser executados mais do que uma vez: apagam o que já existe
 do HR e recriam tudo. No fim, mostram a contagem de cada tabela.
@@ -21,21 +21,13 @@ ORACLE  ->  POPULA_TABS_ORACLE.sql
    Ctrl+Enter, porque o script tem um bloco PL/SQL que termina com / ).
    No SQL*Plus:   @POPULA_TABS_ORACLE.sql
 ---------------------------------------------------------------------
-SQL SERVER  (2016 ou superior, inclui Express)
----------------------------------------------------------------------
+SQL SERVER  (2016 ou superior, inclui Express)  ->  POPULA_TABS_SQLSERVER.sql
 
-  POPULA_TABS_SQLSERVER.sql
-    Igual ao Oracle: LOCATIONS.location_id é um número normal, e as
-    sequências (locations_seq, departments_seq, employees_seq) geram
-    os próximos números.
-  
-1. No SSMS ou no Azure Data Studio, liga-te à tua instância e cria a base:
-       CREATE DATABASE hr;
-       GO
-       USE hr;
-       GO
-2. Abre o ficheiro e executa tudo (F5).
-   Pela linha de comandos:
+---------------------------------------------------------------------
+   
+1. No SSMS ou no Azure Data Studio, liga-te à tua instância.
+   Copia todo o ficheiro e executa tudo (F5).
+2. Pela linha de comandos:
        sqlcmd -S .\SQLEXPRESS -E -d hr -i POPULA_TABS_SQLSERVER.sql
 
 O  script funciona com o SQL Server em português ou em inglês:
