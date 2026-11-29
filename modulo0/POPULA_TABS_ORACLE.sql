@@ -15,7 +15,7 @@ REM Para voltar a correr o script do zero, apaga primeiro o que já existe.
 REM Só apaga os objetos do HR que existirem no utilizador ligado; na
 REM primeira execução não faz nada e não mostra erros.
 
-Prompt ******  Removing existing HR objects (if any) ....
+Prompt ******  Removing existing objects (if any) ....
 
 BEGIN
   FOR v IN (SELECT view_name FROM user_views
